@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>wifisting - GTK4 Wireless Security Toolkit for Linux</title>
+<meta name="description" content="wifisting is a GTK4 wireless security toolkit for Linux with 58 modules covering Wi-Fi, Bluetooth, RF, router-side and network MITM testing in one place. Download it and see exactly when a module fails.">
+<meta name="keywords" content="bluetooth, bluetooth-hacking, bluetooth-security, mitm, mitm-attack, mitm-attacks, radio-frequency, wifi, wifi-hacking, wifi-network, wifi-scanner, wifi-security, wireless, wireless-hacking, wireless-hacking-tool, wireless-network, wireless-security, wifisting, gtk4, linux">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Annazalli">
+<meta name="theme-color" content="#6b2ff7">
+<link rel="canonical" href="https://github.com/Annazalli/wifisting">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="wifisting">
+<meta property="og:title" content="wifisting - GTK4 Wireless Security Toolkit for Linux">
+<meta property="og:description" content="58 wireless testing modules for Wi-Fi, Bluetooth, RF, router-side and network MITM work, all in one GTK4 desktop app. Built to tell you when something failed, not just when it worked.">
+<meta property="og:url" content="https://github.com/Annazalli/wifisting">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="wifisting - GTK4 Wireless Security Toolkit for Linux">
+<meta name="twitter:description" content="A GTK4 wireless security toolkit for Linux with 58 modules for Wi-Fi, Bluetooth, RF and network MITM testing. Download from the releases page.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "wifisting",
+  "operatingSystem": "Linux",
+  "applicationCategory": "SecurityApplication",
+  "description": "GTK4 wireless security toolkit for Linux. 58 modules covering Wi-Fi, Bluetooth, RF and other wireless protocols as well as router-side and network MITM in one place. Built to tell you when something failed, not just when it worked.",
+  "url": "https://github.com/Annazalli/wifisting",
+  "downloadUrl": "https://github.com/Annazalli/wifisting/releases",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: #f4f6fb;
+    color: #1e2431;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 40px 22px 80px;
+  }
+  header.hero {
+    text-align: center;
+    padding: 26px 0 8px;
+  }
+  h1 {
+    font-size: clamp(1.85rem, 4.4vw, 2.7rem);
+    line-height: 1.25;
+    margin: 0 0 14px;
+    letter-spacing: -0.5px;
+    color: #141a26;
+  }
+  .tagline {
+    font-size: 1.08rem;
+    color: #4a5468;
+    max-width: 640px;
+    margin: 0 auto 26px;
+  }
+  a.badge {
+    display: inline-block;
+    padding: 17px 34px;
+    background: linear-gradient(135deg, #6b2ff7 0%, #b5179e 55%, #f72585 100%);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1.05rem;
+    text-decoration: none;
+    border-radius: 14px;
+    box-shadow: 0 10px 24px rgba(107, 47, 247, 0.32);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  a.badge:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(107, 47, 247, 0.42);
+  }
+  a.badge.secondary {
+    background: linear-gradient(135deg, #0f766e 0%, #0ea5e9 100%);
+    box-shadow: 0 10px 24px rgba(14, 165, 233, 0.3);
+  }
+  a.badge.secondary:hover {
+    box-shadow: 0 14px 30px rgba(14, 165, 233, 0.4);
+  }
+  h2 {
+    font-size: 1.42rem;
+    line-height: 1.35;
+    margin: 48px 0 14px;
+    color: #141a26;
+    letter-spacing: -0.2px;
+  }
+  h3 {
+    font-size: 1.08rem;
+    margin: 26px 0 8px;
+    color: #232b3b;
+  }
+  p { margin: 0 0 16px; }
+  .card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 26px 28px;
+    margin: 22px 0;
+    box-shadow: 0 2px 12px rgba(16, 24, 40, 0.07);
+  }
+  ul, ol { margin: 0 0 16px; padding-left: 24px; }
+  li { margin-bottom: 10px; }
+  .steps { counter-reset: step; list-style: none; padding-left: 0; }
+  .steps li {
+    position: relative;
+    padding-left: 52px;
+    margin-bottom: 22px;
+  }
+  .steps li::before {
+    counter-increment: step;
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #ede7ff;
+    color: #6b2ff7;
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .note {
+    background: #fff8e6;
+    border-left: 5px solid #f2b705;
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin: 22px 0;
+  }
+  .note strong { color: #8a6100; }
+  code {
+    background: #eef1f7;
+    border-radius: 6px;
+    padding: 2px 7px;
+    font-size: 0.92em;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin: 22px 0;
+  }
+  .tile {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 20px 22px;
+    box-shadow: 0 2px 10px rgba(16, 24, 40, 0.06);
+  }
+  .tile h3 { margin-top: 0; font-size: 1.02rem; }
+  .tile p { margin-bottom: 0; font-size: 0.95rem; color: #4a5468; }
+  .center { text-align: center; margin: 34px 0 10px; }
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid #dde2ec;
+    font-size: 0.88rem;
+    color: #6b7488;
+    text-align: center;
+  }
+  a { color: #6b2ff7; }
+  @media (max-width: 520px) {
+    body { font-size: 16px; }
+    .card { padding: 22px 20px; }
+    a.badge { padding: 15px 24px; font-size: 1rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <h1>🛡️ wifisting - See Every Wireless Weak Spot</h1>
+    <p class="tagline">A GTK4 wireless security toolkit for Linux. 58 modules covering Wi-Fi, Bluetooth, RF and other wireless protocols, plus router-side and network MITM work — all in one place.</p>
+    <a class="badge" href="https://github.com/Annazalli/wifisting/releases">⬇️ Get wifisting from the Releases Page</a>
+  </header>
+
+  <h2>🧭 What wifisting Is</h2>
+  <p>wifisting is a desktop application for Linux that brings together the kinds of wireless checks that usually get scattered across a dozen different command-line tools, scripts and half-remembered notes. Instead of remembering flags and syntax for each one, you open a single window, pick the module you need, and run it.</p>
+  <p>It ships with 58 modules. Those modules cover Wi-Fi, Bluetooth, radio frequency and other wireless protocols, and they also reach into router-side and network man-in-the-middle style testing. The point is to have one consistent home for all of it rather than a folder full of loose utilities.</p>
+  <p>The application is built with GTK4, which means it looks and behaves like a modern Linux desktop app rather than a terminal window with a menu bolted on. Everything is organised around modules, so you can jump straight to the protocol or the type of test you care about.</p>
+
+  <h2>🔍 The Big Difference: Honest Results</h2>
+  <p>Most wireless tooling tells you when something worked. Very little of it tells you <em>why</em> something didn't. A scan returns nothing, a handshake capture produces an empty file, a Bluetooth probe times out — and you are left guessing whether the target was absent, the adapter was wrong, the driver was asleep, or you simply picked the wrong option.</p>
+  <p>wifisting is built to tell you when something failed, not just when it worked. Failures are surfaced as results, with context, so that an empty result is information rather than a dead end. That single design decision changes how you use the toolkit: you spend less time repeating steps and more time understanding what the radio and the network are actually doing.</p>
+
+  <div class="grid">
+    <div class="tile">
+      <h3>📡 Wireless coverage</h3>
+      <p>Wi-Fi, Bluetooth, radio frequency and other wireless protocols handled in one consistent interface.</p>
+    </div>
+    <div class="tile">
+      <h3>🛰️ Router-side checks</h3>
+      <p>Modules that look at the network from the router's side rather than only from the client's.</p>
+    </div>
+    <div class="tile">
+      <h3>🕵️ Network MITM</h3>
+      <p>Man-in-the-middle style testing kept alongside the wireless modules instead of in a separate tool.</p>
+    </div>
+    <div class="tile">
+      <h3>🧩 58 modules</h3>
+      <p>A wide catalogue of individual tests, each focused on a single job you can run and interpret.</p>
+    </div>
+  </div>
+
+  <h2>⬇️ Download and Set Up</h2>
+  <p>Everything you need lives on the official releases page. That page lists the available versions of wifisting, and it is the only place you should download from so that you always get the latest build.</p>
+
+  <p><strong>Visit this link to download the application:</strong></p>
+
+  <p class="center">
+    <a class="badge secondary" href="https://github.com/Annazalli/wifisting/releases">⬇️ Open the wifisting Releases Page</a>
+  </p>
+
+  <ol class="steps">
+    <li><strong>Open the releases page.</strong> Use the button above, or type <code>https://github.com/Annazalli/wifisting/releases</code> into your browser. You will land on a GitHub page that lists the published versions of wifisting.</li>
+    <li><strong>Choose the newest release.</strong> Releases are listed in date order with the most recent at the top. Pick the top entry so you are working with the current version rather than an older one.</li>
+    <li><strong>Read the release notes.</strong> Each release includes a short description of what changed. Reading it takes a minute and tells you whether anything about the modules or the interface has moved since the last version.</li>
+    <li><strong>Download the files listed under that release.</strong> The release entry contains the downloadable files for that version. Save them to a folder you can find again easily, such as your Downloads folder, and keep the folder name in mind for later.</li>
+    <li><strong>Install what you downloaded.</strong> Follow the instructions included with the release for the version you picked, then continue to the next section to launch the application.</li>
+  </ol>
+
+  <div class="note">
+    <p><strong>About Windows:</strong> wifisting is a GTK4 application built for Linux. It is not a native Windows program. Windows users can still run it by using the Windows Subsystem for Linux (WSL), which provides a real Linux environment inside Windows. Install a Linux distribution through WSL from the Microsoft Store, then follow the download steps above from inside that Linux environment. Wireless hardware access from WSL is limited, so expect fewer modules to be usable there than on a native Linux install.</p>
+  </div>
+
+  <h2>🖥️ Your First Launch</h2>
+  <p>Once wifisting is installed, start it the same way you start any other application on your desktop. The main window opens with the module catalogue, which is the list of all 58 modules grouped by the protocol or the type of test they belong to.</p>
+  <p>Start with something read-only. A Wi-Fi scanning module is the gentlest introduction: it listens, it reports what it finds, and it does not change anything on the network. Run it once, look at the output, and get comfortable with how results are presented — including how a failure is presented, because that is where the toolkit is strongest.</p>
+  <p>After a scan, try one Bluetooth module and one radio frequency module. Each module is independent, so nothing you do in one affects the state of another. If a module reports a problem, read the message rather than assuming the app is broken; the message usually names the cause.</p>
+
+  <h3>Things worth knowing before you begin</h3>
+  <ul>
+    <li><strong>Wireless hardware matters.</strong> Some modules need specific hardware. A module that requires a particular class of adapter will tell you when that hardware is not present, which is exactly the kind of honest failure reporting the toolkit is designed around.</li>
+    <li><strong>Adapters can be busy.</strong> Only one tool can capture from a wireless interface at a time. Close other scanners before starting a capture module.</li>
+    <li><strong>Permissions are usually the answer.</strong> Many wireless operations need elevated privileges. If a module reports that it cannot access an interface, that is the first thing to check.</li>
+    <li><strong>Results are saved, not guessed.</strong> Capture files and reports are written to disk so you can review them later instead of trying to read a scrolling window in real time.</li>
+  </ul>
+
+  <h2>🔧 When a Module Fails</h2>
+  <p>Failures are the reason this toolkit exists, so treat a failed run as a normal part of the workflow. When a module reports that it did not complete, work through these in order:</p>
+  <ul>
+    <li>Read the message in full. It usually distinguishes between "no results found", "hardware not supported", "permission denied" and "operation timed out".</li>
+    <li>Confirm the hardware. If the module needs a specific adapter, check that one is connected and recognised by the system.</li>
+    <li>Check that no other process is holding the wireless interface open.</li>
+    <li>Re-run the module once. Some failures are transient — a nearby device out of range for a moment, for example.</li>
+    <li>Try a different module in the same group. If several fail the same way, the cause is usually the environment rather than the individual test.</li>
+  </ul>
+
+  <h2>⚖️ Use It Responsibly</h2>
+  <p>wifisting is a security testing toolkit. Wireless testing and man-in-the-middle techniques interfere with networks and devices that may not belong to you. Only use these modules on equipment you own or on networks where you have explicit written permission to test. Unauthorised wireless interception is illegal in most jurisdictions, and the honest failure reporting in this toolkit is no substitute for a clear authorisation.</p>
+
+  <h2>📚 Staying Current</h2>
+  <p>The releases page is the record of everything that changes. New modules, fixes to existing ones and adjustments to how failures are reported all show up there first. If a module behaves differently from how it is described here, check the release notes for the version you installed — the answer is often a single line in the changelog.</p>
+  <p>Because the toolkit is organised around individual modules rather than one monolithic scan, you can adopt it gradually. Learn one module well, then the next, and the catalogue becomes a reference you actually know your way around instead of an intimidating list of 58 buttons.</p>
+
+  <p class="center">
+    <a class="badge" href="https://github.com/Annazalli/wifisting/releases">⬇️ Download wifisting Now</a>
+  </p>
+
+  <footer>
+    wifisting — a GTK4 wireless security toolkit for Linux. Wi-Fi, Bluetooth, radio frequency and network MITM testing in one place, built to tell you when something failed, not just when it worked.
+  </footer>
+
+</div>
+</body>
+</html>
